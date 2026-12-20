@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具小站 - 二维码 · 图片压缩</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px}section{border:1px solid #ddd;border-radius:12px;padding:20px;margin:20px 0}input,button{font-size:16px;padding:10px}button{cursor:pointer}#qr{margin-top:16px}img{max-width:100%}</style></head>
+<body><h1>工具小站</h1>
+<section><h2>二维码生成</h2><input id="t" placeholder="输入网址或文字" style="width:70%"><button onclick="makeQR()">生成</button><div id="qr"></div></section>
+<section><h2>图片压缩</h2><input type="file" id="f" accept="image/*"><label>质量 <input type="range" id="q" min="10" max="95" value="70"></label><button onclick="compress()">压缩下载</button><p id="info"></p><img id="prev"></section>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+function makeQR(){const v=document.getElementById('t').value.trim();if(!v)return;document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:v,width:256,height:256});}
+function compress(){const file=document.getElementById('f').files[0];if(!file)return;const q=document.getElementById('q').value/100;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>{document.getElementById('info').textContent=`原 ${(file.size/1024).toFixed(0)}KB → ${(b.size/1024).toFixed(0)}KB`;document.getElementById('prev').src=URL.createObjectURL(b);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='compressed.jpg';a.click();},'image/jpeg',q);};img.src=URL.createObjectURL(file);}
+</script></body></html>
